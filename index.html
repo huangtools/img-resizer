@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>圖片壓縮/縮放 | HuangTools</title>
+<h1>圖片壓縮縮放（免費）</h1><p>選圖、設寬度與品質，下載壓縮後 JPG。100% 本地運算，不上傳。AI 輔助開發。</p>
+<input type="file" id="f" accept="image/*"> 寬度 <input id="w" type="number" value="1200"> 品質 <input id="q" type="range" min="10" max="100" value="80">
+<button onclick="run()">壓縮下載</button><p id="s"></p><p>付費版（批次＋WebP）即將推出。</p>
+<script>function run(){let file=document.getElementById('f').files[0];if(!file)return;let img=new Image();img.onload=()=>{let w=+document.getElementById('w').value,h=Math.round(img.height*w/img.width);let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='resized.jpg';a.click();document.getElementById('s').textContent=`${(file.size/1024).toFixed(0)}KB → ${(b.size/1024).toFixed(0)}KB`},'image/jpeg',+document.getElementById('q').value/100)};img.src=URL.createObjectURL(file)}</script></html>
